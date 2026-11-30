@@ -57,7 +57,7 @@
     {
       "type": "button",
       "value": "Sticky bottom: fully visible",
-      "action_list": "click | go_to: debug_edge_to_edge"
+      "action_list": "click | nav_stack: close_all; click | go_to: debug_edge_to_edge"
     },
     {
       "type": "begin_display_group",
