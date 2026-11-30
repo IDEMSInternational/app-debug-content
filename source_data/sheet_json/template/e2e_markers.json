@@ -29,7 +29,7 @@
     {
       "type": "button",
       "value": "Back to edge-to-edge index",
-      "action_list": "click | go_to: debug_edge_to_edge"
+      "action_list": "click | nav_stack: close_all; click | go_to: debug_edge_to_edge"
     },
     {
       "type": "text",

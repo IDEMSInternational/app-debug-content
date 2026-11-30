@@ -69,6 +69,14 @@
       "action_list": [
         {
           "trigger": "click",
+          "action_id": "nav_stack",
+          "args": [
+            "close_all"
+          ],
+          "_raw": "click | nav_stack: close_all"
+        },
+        {
+          "trigger": "click",
           "action_id": "go_to",
           "args": [
             "debug_edge_to_edge"
