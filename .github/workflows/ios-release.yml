@@ -27,12 +27,12 @@ jobs:
   ios_build:
     needs: call_get_vars
     # Calls the reusable workflow from the actions repo
-    uses: IDEMSInternational/open-app-builder-actions/.github/workflows/ios-release.yml@main
+    uses: IDEMSInternational/open-app-builder-actions/.github/workflows/ios-release.yml@ci/3819-xcode-27
     with:
       target: ${{ github.event.inputs.target }} # "appetize" or "testflight"
       allow_provisioning_changes: ${{ github.event.inputs.allow_provisioning_changes == 'true' }}
       CONTENT_BRANCH: ""
-      APP_CODE_BRANCH: ${{ vars.APP_CODE_BRANCH }}
+      APP_CODE_BRANCH: master
       LFS_USED: ${{ needs.call_get_vars.outputs.LFS_USED == 'true' }}
       DEPLOYMENT_NAME: ${{ needs.call_get_vars.outputs.DEPLOYMENT_NAME }}
       PARENT_DEPLOYMENT_NAME: ${{ needs.call_get_vars.outputs.PARENT_DEPLOYMENT_NAME }}
