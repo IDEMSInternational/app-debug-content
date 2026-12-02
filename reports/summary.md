@@ -123,12 +123,13 @@
 | go_to_url | 8 |
 | invalid_action | 1 |
 | nav | 7 |
-| nav_stack | 31 |
+| nav_enter | 10 |
+| nav_stack | 33 |
 | notification | 8 |
 | open_external | 3 |
 | plh_certificate | 1 |
 | plh_parent_group | 10 |
-| pop_up | 85 |
+| pop_up | 83 |
 | process_template | 2 |
 | remove_item | 1 |
 | reset_app | 2 |
@@ -137,7 +138,7 @@
 | screen_orientation | 5 |
 | scroll | 2 |
 | set_data | 23 |
-| set_field | 146 |
+| set_field | 138 |
 | set_item | 35 |
 | set_items | 2 |
 | set_local | 95 |
@@ -150,26 +151,6 @@
 | trigger_actions | 1 |
 | undefined | 64 |
 | user | 2 |
-</details>
-
-<details open>
-<summary><h2>Estimated App Size on Device</h2></summary>
-
-Estimated space the app takes up on an Android or iOS device. Asset packs are unzipped once downloaded and the zip is not kept, so each pack takes up its unzipped size. Users only have the packs the app has downloaded for them, so the actual size on a device falls between the two totals.
-
-| item | download | on_device |
-| --- | --- | --- |
-| App code (estimate) | - | 16.2 MB |
-| App content (sheets and translations) | - | 4.6 MB |
-| Bundled assets | - | 3.8 MB |
-| Bundled assets: base | - | 3.7 MB |
-| Bundled assets: theme_default / es_sp | - | 0.1 MB |
-| Bundled assets: theme_default / tz_sw | - | 0 MB |
-| Total without asset packs | - | 24.5 MB |
-| Asset pack: debug_asset_pack_1 | 0.1 MB | 0.1 MB |
-| Total with all asset packs | 0.1 MB | 24.6 MB |
-
-App code is a fixed estimate and excludes native Android and iOS code. Files that appear in more than one asset pack are stored once and counted once.
 </details>
 
 <details open>
