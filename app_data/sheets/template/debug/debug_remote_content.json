@@ -1,0 +1,287 @@
+{
+  "flow_type": "template",
+  "flow_name": "debug_remote_content",
+  "status": "released",
+  "comment": "Remote content packs (#3692). The globals it shows are in debug_sheets/debug_remote_content_pack",
+  "flow_subtype": "debug",
+  "rows": [
+    {
+      "type": "title",
+      "name": "title",
+      "value": "Remote content",
+      "_translations": {
+        "value": {}
+      },
+      "_nested_name": "title"
+    },
+    {
+      "type": "text",
+      "name": "intro",
+      "value": "The global sheets in the Drive folder debug_sheets/debug_remote_content_pack are published as the content pack debug_remote_content_pack. The app looks for a new version when it starts and when it returns to the foreground (at most once an hour), downloads it in the background, and uses it from the next start.",
+      "_translations": {
+        "value": {}
+      },
+      "_nested_name": "intro"
+    },
+    {
+      "type": "text",
+      "name": "intro_buttons",
+      "value": "Check for updates checks now, ignoring the hourly limit. Restart to apply uses a downloaded version straight away.",
+      "_translations": {
+        "value": {}
+      },
+      "_nested_name": "intro_buttons"
+    },
+    {
+      "type": "title",
+      "name": "title_values",
+      "value": "Values from the pack",
+      "_translations": {
+        "value": {}
+      },
+      "_nested_name": "title_values"
+    },
+    {
+      "type": "text",
+      "name": "greeting",
+      "value": "Greeting: @global.debug_remote_greeting",
+      "_translations": {
+        "value": {}
+      },
+      "_nested_name": "greeting",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "Greeting: @global.debug_remote_greeting",
+            "matchedExpression": "@global.debug_remote_greeting",
+            "type": "global",
+            "fieldName": "debug_remote_greeting"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@global.debug_remote_greeting": [
+          "value"
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "name": "added",
+      "value": "Added: @global.debug_remote_added",
+      "_translations": {
+        "value": {}
+      },
+      "_nested_name": "added",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "Added: @global.debug_remote_added",
+            "matchedExpression": "@global.debug_remote_added",
+            "type": "global",
+            "fieldName": "debug_remote_added"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@global.debug_remote_added": [
+          "value"
+        ]
+      }
+    },
+    {
+      "type": "title",
+      "name": "title_status",
+      "value": "Status",
+      "_translations": {
+        "value": {}
+      },
+      "_nested_name": "title_status"
+    },
+    {
+      "type": "text",
+      "name": "pending",
+      "value": "Update pending: @fields._content_pack_update_pending",
+      "_translations": {
+        "value": {}
+      },
+      "_nested_name": "pending",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "Update pending: @fields._content_pack_update_pending",
+            "matchedExpression": "@fields._content_pack_update_pending",
+            "type": "fields",
+            "fieldName": "_content_pack_update_pending"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@fields._content_pack_update_pending": [
+          "value"
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "name": "packs",
+      "value": "Packs in use: @fields._remote_content_version",
+      "_translations": {
+        "value": {}
+      },
+      "_nested_name": "packs",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "Packs in use: @fields._remote_content_version",
+            "matchedExpression": "@fields._remote_content_version",
+            "type": "fields",
+            "fieldName": "_remote_content_version"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@fields._remote_content_version": [
+          "value"
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "name": "content_version",
+      "value": "Bundled content version: @fields._content_version",
+      "_translations": {
+        "value": {}
+      },
+      "_nested_name": "content_version",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "Bundled content version: @fields._content_version",
+            "matchedExpression": "@fields._content_version",
+            "type": "fields",
+            "fieldName": "_content_version"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@fields._content_version": [
+          "value"
+        ]
+      }
+    },
+    {
+      "type": "button",
+      "name": "button_check",
+      "value": "Check for updates",
+      "_translations": {
+        "value": {}
+      },
+      "action_list": [
+        {
+          "trigger": "click",
+          "action_id": "content_pack",
+          "args": [
+            "download"
+          ],
+          "_raw": "click | content_pack: download"
+        },
+        {
+          "trigger": "click",
+          "action_id": "emit",
+          "args": [
+            "force_reprocess"
+          ],
+          "_raw": "click | emit: force_reprocess"
+        }
+      ],
+      "_nested_name": "button_check"
+    },
+    {
+      "type": "button",
+      "name": "button_restart",
+      "value": "Restart to apply",
+      "_translations": {
+        "value": {}
+      },
+      "action_list": [
+        {
+          "trigger": "click",
+          "action_id": "emit",
+          "args": [
+            "force_restart"
+          ],
+          "_raw": "click | emit: force_restart"
+        }
+      ],
+      "condition": "@fields._content_pack_update_pending",
+      "_nested_name": "button_restart",
+      "_dynamicFields": {
+        "condition": [
+          {
+            "fullExpression": "@fields._content_pack_update_pending",
+            "matchedExpression": "@fields._content_pack_update_pending",
+            "type": "fields",
+            "fieldName": "_content_pack_update_pending"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@fields._content_pack_update_pending": [
+          "condition"
+        ]
+      }
+    },
+    {
+      "type": "button",
+      "name": "button_reset",
+      "value": "Delete downloaded packs",
+      "_translations": {
+        "value": {}
+      },
+      "action_list": [
+        {
+          "trigger": "click",
+          "action_id": "content_pack",
+          "args": [
+            "reset"
+          ],
+          "_raw": "click | content_pack: reset"
+        },
+        {
+          "trigger": "click",
+          "action_id": "emit",
+          "args": [
+            "force_reprocess"
+          ],
+          "_raw": "click | emit: force_reprocess"
+        }
+      ],
+      "_nested_name": "button_reset"
+    },
+    {
+      "type": "button",
+      "name": "button_restart_app",
+      "value": "Restart app",
+      "_translations": {
+        "value": {}
+      },
+      "action_list": [
+        {
+          "trigger": "click",
+          "action_id": "emit",
+          "args": [
+            "force_restart"
+          ],
+          "_raw": "click | emit: force_restart"
+        }
+      ],
+      "_nested_name": "button_restart_app"
+    }
+  ],
+  "_source": {
+    "name": "Debug Sheets",
+    "path": "debug_sheets/debug_remote_content.xlsx",
+    "url": "https://docs.google.com/spreadsheets/d/1jZ9IkJ9Hbj0Ekv22vWCAyiJbb23LNX99OEEgkS0xsT0"
+  }
+}

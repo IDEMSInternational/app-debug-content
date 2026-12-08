@@ -1,0 +1,21 @@
+{
+  "flow_type": "global",
+  "flow_name": "debug_remote_content_added",
+  "status": "released",
+  "comment": "Added in version 2 of the pack, to check that a pack can add a sheet the app doesn't have",
+  "rows": [
+    {
+      "type": "declare_global_constant",
+      "name": "debug_remote_added",
+      "value": "Added by version 2",
+      "_translations": {
+        "value": {}
+      }
+    }
+  ],
+  "_source": {
+    "name": "Debug Sheets",
+    "path": "debug_sheets/debug_remote_content_pack/debug_remote_content_globals.xlsx",
+    "url": "https://docs.google.com/spreadsheets/d/17l7qIb-nQcLywrvDbTYdM-Ui4x-00HSujrqB2b1gTJ4"
+  }
+}

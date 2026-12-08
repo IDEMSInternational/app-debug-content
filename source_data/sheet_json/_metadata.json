@@ -1148,6 +1148,24 @@
   },
   {
     "flow_type": "global",
+    "flow_name": "debug_remote_content_added",
+    "_source": {
+      "name": "Debug Sheets",
+      "path": "debug_sheets/debug_remote_content_pack/debug_remote_content_globals.xlsx",
+      "url": "https://docs.google.com/spreadsheets/d/17l7qIb-nQcLywrvDbTYdM-Ui4x-00HSujrqB2b1gTJ4"
+    }
+  },
+  {
+    "flow_type": "global",
+    "flow_name": "debug_remote_content_globals",
+    "_source": {
+      "name": "Debug Sheets",
+      "path": "debug_sheets/debug_remote_content_pack/debug_remote_content_globals.xlsx",
+      "url": "https://docs.google.com/spreadsheets/d/17l7qIb-nQcLywrvDbTYdM-Ui4x-00HSujrqB2b1gTJ4"
+    }
+  },
+  {
+    "flow_type": "global",
     "flow_subtype": "debug",
     "flow_name": "debug_set_global_1",
     "_source": {
@@ -3975,6 +3993,16 @@
       "name": "Debug Sheets",
       "path": "debug_sheets/debug_remote_assets.xlsx",
       "url": "https://docs.google.com/spreadsheets/d/1QPtxcCZEgUpXA26niqoXD0OQni2WAa3kgTPExonkCKU"
+    }
+  },
+  {
+    "flow_type": "template",
+    "flow_subtype": "debug",
+    "flow_name": "debug_remote_content",
+    "_source": {
+      "name": "Debug Sheets",
+      "path": "debug_sheets/debug_remote_content.xlsx",
+      "url": "https://docs.google.com/spreadsheets/d/1jZ9IkJ9Hbj0Ekv22vWCAyiJbb23LNX99OEEgkS0xsT0"
     }
   },
   {

@@ -1,0 +1,21 @@
+{
+  "flow_type": "global",
+  "flow_name": "debug_remote_content_globals",
+  "status": "released",
+  "comment": "Published in the content pack debug_remote_content_pack (remote: true in the debug config.ts). Shown on the debug_remote_content page",
+  "rows": [
+    {
+      "type": "declare_global_constant",
+      "name": "debug_remote_greeting",
+      "value": "Hello from version 2",
+      "_translations": {
+        "value": {}
+      }
+    }
+  ],
+  "_source": {
+    "name": "Debug Sheets",
+    "path": "debug_sheets/debug_remote_content_pack/debug_remote_content_globals.xlsx",
+    "url": "https://docs.google.com/spreadsheets/d/17l7qIb-nQcLywrvDbTYdM-Ui4x-00HSujrqB2b1gTJ4"
+  }
+}

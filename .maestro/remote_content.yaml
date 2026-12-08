@@ -1,0 +1,78 @@
+# Remote content packs (open-app-builder #3692) on the debug_remote_content page.
+# Checks that version 2 of the debug_remote_content_pack globals is downloaded, used after a restart, kept after a
+# relaunch, and that deleting downloaded packs goes back to the bundled content.
+# Setup:
+#   1. Set debug_remote_greeting to "Hello from version 1" in the debug_remote_content_globals sheet, delete the
+#      debug_remote_content_added row from its ==content_list==, sync, then build and install the app.
+#   2. Undo both sheet edits and sync again: this writes version 2 to app_data/remote_content/debug_remote_content_pack/.
+#      Upload that folder to the storage set in config.remote_content. Don't commit the version 1 sync.
+# From the open-app-builder root:
+#   Android: maestro test --test-output-dir <dir> .idems_app/deployments/debug/.maestro/remote_content.yaml
+#   iOS:     maestro test -e APP_ID=international.idems.debug-app --test-output-dir <dir> .idems_app/deployments/debug/.maestro/remote_content.yaml
+appId: ${APP_ID || "international.idems.debug_app"}
+tags:
+  - remote-content
+---
+# Fresh install: bundled content only
+- runFlow:
+    file: subflows/e2e_open_index.yaml
+    env:
+      TEMPLATE: "debug_remote_content"
+      TITLE: "Greeting: .*"
+- assertVisible: "Greeting: Hello from version 1"
+- takeScreenshot: 01-bundled
+
+# The launch check may already have downloaded version 2; a forced check waits for it either way
+- scrollUntilVisible:
+    element: "Check for updates"
+    centerElement: true
+- tapOn: "Check for updates"
+- extendedWaitUntil:
+    visible: "Update pending: true"
+    timeout: 30000
+- assertVisible: "Greeting: Hello from version 1"
+- takeScreenshot: 02-downloaded
+
+# Restart: version 2 is used
+- scrollUntilVisible:
+    element: "Restart to apply"
+    centerElement: true
+- tapOn: "Restart to apply"
+# Android asks before force_restart reloads, until open-app-builder #3866 is fixed (#3880)
+- tapOn:
+    text: "LEAVE THIS PAGE"
+    optional: true
+- runFlow: subflows/remote_content_open.yaml
+- assertVisible: "Greeting: Hello from version 2"
+- assertVisible: "Added: Added by version 2"
+- scrollUntilVisible:
+    element: "Packs in use: debug_remote_content_pack@[0-9a-f]{12}"
+- assertVisible: "Update pending: false"
+- takeScreenshot: 03-applied
+
+# Relaunch: version 2 is kept
+- stopApp
+- launchApp
+- runFlow: subflows/remote_content_open.yaml
+- assertVisible: "Greeting: Hello from version 2"
+- takeScreenshot: 04-relaunched
+
+# Delete downloaded packs, then restart: bundled content again
+- scrollUntilVisible:
+    element: "Delete downloaded packs"
+    centerElement: true
+- tapOn: "Delete downloaded packs"
+- extendedWaitUntil:
+    visible: "Update pending: false"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Restart app"
+    centerElement: true
+- tapOn: "Restart app"
+# Android asks before force_restart reloads, until open-app-builder #3866 is fixed (#3880)
+- tapOn:
+    text: "LEAVE THIS PAGE"
+    optional: true
+- runFlow: subflows/remote_content_open.yaml
+- assertVisible: "Greeting: Hello from version 1"
+- takeScreenshot: 05-deleted
