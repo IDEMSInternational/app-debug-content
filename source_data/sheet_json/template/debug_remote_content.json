@@ -1,0 +1,93 @@
+{
+  "flow_type": "template",
+  "flow_name": "debug_remote_content",
+  "status": "released",
+  "comment": "Remote content packs (#3692). The globals it shows are in debug_sheets/debug_remote_content_pack",
+  "flow_subtype": "debug",
+  "rows": [
+    {
+      "type": "title",
+      "name": "title",
+      "value": "Remote content"
+    },
+    {
+      "type": "text",
+      "name": "intro",
+      "value": "The global sheets in the Drive folder debug_sheets/debug_remote_content_pack are published as the content pack debug_remote_content_pack. The app looks for a new version when it starts and when it returns to the foreground (at most once an hour), downloads it in the background, and uses it from the next start."
+    },
+    {
+      "type": "text",
+      "name": "intro_buttons",
+      "value": "Check for updates checks now, ignoring the hourly limit. Restart to apply uses a downloaded version straight away."
+    },
+    {
+      "type": "title",
+      "name": "title_values",
+      "value": "Values from the pack"
+    },
+    {
+      "type": "text",
+      "name": "greeting",
+      "value": "Greeting: @global.debug_remote_greeting",
+      "comments": "Declared in debug_remote_content_globals"
+    },
+    {
+      "type": "text",
+      "name": "added",
+      "value": "Added: @global.debug_remote_added",
+      "comments": "Declared in debug_remote_content_added, a sheet that only exists from version 2 of the pack. Before that the global is undefined"
+    },
+    {
+      "type": "title",
+      "name": "title_status",
+      "value": "Status"
+    },
+    {
+      "type": "text",
+      "name": "pending",
+      "value": "Update pending: @fields._content_pack_update_pending",
+      "comments": "true when a downloaded version will be used from the next start"
+    },
+    {
+      "type": "text",
+      "name": "packs",
+      "value": "Packs in use: @fields._remote_content_version",
+      "comments": "pack@version (start of the version), comma-separated. Empty when only bundled content is used"
+    },
+    {
+      "type": "text",
+      "name": "content_version",
+      "value": "Bundled content version: @fields._content_version",
+      "comments": "A pack built from older content than this is ignored"
+    },
+    {
+      "type": "button",
+      "name": "button_check",
+      "value": "Check for updates",
+      "action_list": "click | content_pack: download; click | emit: force_reprocess",
+      "comments": "The page is reprocessed once the check has finished, to show the new status"
+    },
+    {
+      "type": "button",
+      "name": "button_restart",
+      "value": "Restart to apply",
+      "action_list": "click | emit: force_restart",
+      "condition": "@fields._content_pack_update_pending",
+      "comments": "Only shown when a downloaded version is waiting"
+    },
+    {
+      "type": "button",
+      "name": "button_reset",
+      "value": "Delete downloaded packs",
+      "action_list": "click | content_pack: reset; click | emit: force_reprocess",
+      "comments": "The app uses its bundled content from the next start"
+    },
+    {
+      "type": "button",
+      "name": "button_restart_app",
+      "value": "Restart app",
+      "action_list": "click | emit: force_restart",
+      "comments": "Reloads the app at its home screen"
+    }
+  ]
+}
