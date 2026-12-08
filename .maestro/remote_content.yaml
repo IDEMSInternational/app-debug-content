@@ -38,7 +38,7 @@ tags:
     element: "Restart to apply"
     centerElement: true
 - tapOn: "Restart to apply"
-# Android: TaskActionService's beforeunload listener makes the WebView ask before force_restart reloads
+# Android asks before force_restart reloads, until open-app-builder #3866 is fixed (#3880)
 - tapOn:
     text: "LEAVE THIS PAGE"
     optional: true
@@ -69,7 +69,7 @@ tags:
     element: "Restart app"
     centerElement: true
 - tapOn: "Restart app"
-# Android: TaskActionService's beforeunload listener makes the WebView ask before force_restart reloads
+# Android asks before force_restart reloads, until open-app-builder #3866 is fixed (#3880)
 - tapOn:
     text: "LEAVE THIS PAGE"
     optional: true
