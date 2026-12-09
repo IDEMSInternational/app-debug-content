@@ -1,0 +1,44 @@
+{
+  "flow_type": "template",
+  "flow_name": "debug_scroll_nav_stack_child",
+  "status": "released",
+  "flow_subtype": "debug",
+  "rows": [
+    {
+      "type": "set_variable",
+      "name": "page",
+      "value": 1
+    },
+    {
+      "type": "title",
+      "value": "Nav stack, page @local.page"
+    },
+    {
+      "type": "begin_items",
+      "value": "@data.scroll_number"
+    },
+    {
+      "type": "text",
+      "value": "Nav stack line @item.id"
+    },
+    {
+      "type": "end_items"
+    },
+    {
+      "type": "button",
+      "value": "Scroll top",
+      "action_list": "click | scroll: top;"
+    },
+    {
+      "type": "button",
+      "name": "button_next",
+      "value": "Next page and scroll top",
+      "action_list": "click | set_local: page: @calc(Number(@local.page) + 1);\nclick | scroll: top;"
+    },
+    {
+      "type": "button",
+      "value": "Close",
+      "action_list": "click | nav_stack: close_top;"
+    }
+  ]
+}

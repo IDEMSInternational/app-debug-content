@@ -1,0 +1,137 @@
+{
+  "flow_type": "template",
+  "flow_name": "debug_scroll_nav_stack",
+  "status": "released",
+  "flow_subtype": "debug",
+  "rows": [
+    {
+      "type": "title",
+      "value": "Scroll top in a nav stack",
+      "_translations": {
+        "value": {}
+      },
+      "name": "title_2",
+      "_nested_name": "title_2"
+    },
+    {
+      "type": "text",
+      "value": "Scroll down this page and tap \"Open nav stack\". In the nav stack, scroll down and tap \"Scroll top\". The nav stack should go back to the top. Currently (issue #3882) the nav stack stays where it is, and this page behind it scrolls to the top instead: you can see this after closing the nav stack.",
+      "_translations": {
+        "value": {}
+      },
+      "name": "text_3",
+      "_nested_name": "text_3"
+    },
+    {
+      "type": "items",
+      "value": "@data.scroll_number",
+      "rows": [
+        {
+          "type": "text",
+          "value": "Page behind, line @item.id",
+          "_translations": {
+            "value": {}
+          },
+          "name": "text_1_@item.id",
+          "_nested_name": "items_4.text_1_@item.id",
+          "_dynamicFields": {
+            "value": [
+              {
+                "fullExpression": "Page behind, line @item.id",
+                "matchedExpression": "@item.id",
+                "type": "item",
+                "fieldName": "id"
+              }
+            ],
+            "name": [
+              {
+                "fullExpression": "text_1_@item.id",
+                "matchedExpression": "@item.id",
+                "type": "item",
+                "fieldName": "id"
+              }
+            ],
+            "_nested_name": [
+              {
+                "fullExpression": "items_4.text_1_@item.id",
+                "matchedExpression": "@item.id",
+                "type": "item",
+                "fieldName": "id"
+              }
+            ]
+          },
+          "_dynamicDependencies": {
+            "@item.id": [
+              "value",
+              "name",
+              "_nested_name"
+            ]
+          }
+        }
+      ],
+      "name": "items_4",
+      "_nested_name": "items_4",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "@data.scroll_number",
+            "matchedExpression": "@data.scroll_number",
+            "type": "data",
+            "fieldName": "scroll_number"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@data.scroll_number": [
+          "value"
+        ]
+      }
+    },
+    {
+      "type": "button",
+      "value": "Open nav stack",
+      "_translations": {
+        "value": {}
+      },
+      "action_list": [
+        {
+          "trigger": "click",
+          "action_id": "nav_stack",
+          "args": [
+            "open"
+          ],
+          "_raw": "click | nav_stack: open | template: debug_scroll_nav_stack_child",
+          "params": {
+            "template": "debug_scroll_nav_stack_child"
+          }
+        }
+      ],
+      "name": "button_6",
+      "_nested_name": "button_6"
+    },
+    {
+      "type": "button",
+      "value": "Scroll top (this page)",
+      "_translations": {
+        "value": {}
+      },
+      "action_list": [
+        {
+          "trigger": "click",
+          "action_id": "scroll",
+          "args": [
+            "top"
+          ],
+          "_raw": "click | scroll: top"
+        }
+      ],
+      "name": "button_7",
+      "_nested_name": "button_7"
+    }
+  ],
+  "_source": {
+    "name": "Debug Sheets",
+    "path": "feature_sheets/feature_action_scroll_top.xlsx",
+    "url": "https://docs.google.com/spreadsheets/d/1S1393vHfnQzjq3S6EmCCaojXzAHFZpWf__L-QHYKnBs"
+  }
+}

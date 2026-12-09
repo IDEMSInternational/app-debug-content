@@ -2,6 +2,7 @@
   "flow_type": "data_list",
   "flow_name": "scroll_number",
   "status": "released",
+  "flow_subtype": "debug",
   "rows": [
     {
       "id": 1

@@ -904,6 +904,16 @@
         }
       }
     },
+    "scroll_number": {
+      "flow_type": "data_list",
+      "flow_name": "scroll_number",
+      "flow_subtype": "debug",
+      "_source": {
+        "name": "Debug Sheets",
+        "path": "feature_sheets/feature_action_scroll_top.xlsx",
+        "url": "https://docs.google.com/spreadsheets/d/1S1393vHfnQzjq3S6EmCCaojXzAHFZpWf__L-QHYKnBs"
+      }
+    },
     "debug_answer_list_partial_data": {
       "flow_type": "data_list",
       "flow_name": "debug_answer_list_partial_data",
@@ -1571,15 +1581,6 @@
         "url": "https://docs.google.com/spreadsheets/d/1ZYmn8EF1y1F00VbA-kz2vqntrZfCHJ92fglDhh5vkRw"
       }
     },
-    "scroll_number": {
-      "flow_type": "data_list",
-      "flow_name": "scroll_number",
-      "_source": {
-        "name": "Debug Sheets",
-        "path": "feature_sheets/feature_action_scroll_top.xlsx",
-        "url": "https://docs.google.com/spreadsheets/d/1S1393vHfnQzjq3S6EmCCaojXzAHFZpWf__L-QHYKnBs"
-      }
-    },
     "task_cards_data": {
       "flow_type": "data_list",
       "flow_name": "task_cards_data",
@@ -2111,6 +2112,26 @@
         "name": "Debug Sheets",
         "path": "example_sheets/to_be_sorted/example_languages.xlsx",
         "url": "https://docs.google.com/spreadsheets/d/1vv1DbyXEkOEHVEAMwjtQW0vS23DDUBK1oOw24moe64M"
+      }
+    },
+    "debug_remote_content_added": {
+      "flow_type": "global",
+      "flow_name": "debug_remote_content_added",
+      "comment": "Added in version 2 of the pack, to check that a pack can add a sheet the app doesn't have",
+      "_source": {
+        "name": "Debug Sheets",
+        "path": "debug_sheets/debug_remote_content_pack/debug_remote_content_globals.xlsx",
+        "url": "https://docs.google.com/spreadsheets/d/17l7qIb-nQcLywrvDbTYdM-Ui4x-00HSujrqB2b1gTJ4"
+      }
+    },
+    "debug_remote_content_globals": {
+      "flow_type": "global",
+      "flow_name": "debug_remote_content_globals",
+      "comment": "Published in the content pack debug_remote_content_pack (remote: true in the debug config.ts). Shown on the debug_remote_content page",
+      "_source": {
+        "name": "Debug Sheets",
+        "path": "debug_sheets/debug_remote_content_pack/debug_remote_content_globals.xlsx",
+        "url": "https://docs.google.com/spreadsheets/d/17l7qIb-nQcLywrvDbTYdM-Ui4x-00HSujrqB2b1gTJ4"
       }
     },
     "doc_global": {
@@ -4612,6 +4633,17 @@
         "url": "https://docs.google.com/spreadsheets/d/1QPtxcCZEgUpXA26niqoXD0OQni2WAa3kgTPExonkCKU"
       }
     },
+    "debug_remote_content": {
+      "flow_type": "template",
+      "flow_name": "debug_remote_content",
+      "comment": "Remote content packs (#3692). The globals it shows are in debug_sheets/debug_remote_content_pack",
+      "flow_subtype": "debug",
+      "_source": {
+        "name": "Debug Sheets",
+        "path": "debug_sheets/debug_remote_content.xlsx",
+        "url": "https://docs.google.com/spreadsheets/d/1jZ9IkJ9Hbj0Ekv22vWCAyiJbb23LNX99OEEgkS0xsT0"
+      }
+    },
     "debug_render_child": {
       "flow_type": "template",
       "flow_name": "debug_render_child",
@@ -4690,6 +4722,26 @@
         "name": "Debug Sheets",
         "path": "debug_sheets/to_be_sorted/debug_rounded_corners.xlsx",
         "url": "https://docs.google.com/spreadsheets/d/1f90OH3oI6EzMebTpXGjfdqIlxcNhhLWKrl4orWl-xIA"
+      }
+    },
+    "debug_scroll_nav_stack": {
+      "flow_type": "template",
+      "flow_name": "debug_scroll_nav_stack",
+      "flow_subtype": "debug",
+      "_source": {
+        "name": "Debug Sheets",
+        "path": "feature_sheets/feature_action_scroll_top.xlsx",
+        "url": "https://docs.google.com/spreadsheets/d/1S1393vHfnQzjq3S6EmCCaojXzAHFZpWf__L-QHYKnBs"
+      }
+    },
+    "debug_scroll_nav_stack_child": {
+      "flow_type": "template",
+      "flow_name": "debug_scroll_nav_stack_child",
+      "flow_subtype": "debug",
+      "_source": {
+        "name": "Debug Sheets",
+        "path": "feature_sheets/feature_action_scroll_top.xlsx",
+        "url": "https://docs.google.com/spreadsheets/d/1S1393vHfnQzjq3S6EmCCaojXzAHFZpWf__L-QHYKnBs"
       }
     },
     "debug_set_field_1": {
