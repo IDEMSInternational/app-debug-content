@@ -1,0 +1,37 @@
+{
+  "flow_type": "template",
+  "flow_name": "debug_scroll_nav_stack",
+  "status": "released",
+  "flow_subtype": "debug",
+  "rows": [
+    {
+      "type": "title",
+      "value": "Scroll top in a nav stack"
+    },
+    {
+      "type": "text",
+      "value": "Scroll down this page and tap \"Open nav stack\". In the nav stack, scroll down and tap \"Scroll top\". The nav stack should go back to the top. Currently (issue #3882) the nav stack stays where it is, and this page behind it scrolls to the top instead: you can see this after closing the nav stack."
+    },
+    {
+      "type": "begin_items",
+      "value": "@data.scroll_number"
+    },
+    {
+      "type": "text",
+      "value": "Page behind, line @item.id"
+    },
+    {
+      "type": "end_items"
+    },
+    {
+      "type": "button",
+      "value": "Open nav stack",
+      "action_list": "click | nav_stack: open | template: debug_scroll_nav_stack_child;"
+    },
+    {
+      "type": "button",
+      "value": "Scroll top (this page)",
+      "action_list": "click | scroll: top;"
+    }
+  ]
+}

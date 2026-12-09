@@ -1,0 +1,220 @@
+{
+  "flow_type": "template",
+  "flow_name": "debug_scroll_nav_stack_child",
+  "status": "released",
+  "flow_subtype": "debug",
+  "rows": [
+    {
+      "type": "set_variable",
+      "name": "page",
+      "value": 1,
+      "_nested_name": "page"
+    },
+    {
+      "type": "title",
+      "value": "Nav stack, page @local.page",
+      "_translations": {
+        "value": {}
+      },
+      "name": "title_3",
+      "_nested_name": "title_3",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "Nav stack, page @local.page",
+            "matchedExpression": "@local.page",
+            "type": "local",
+            "fieldName": "page"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@local.page": [
+          "value"
+        ]
+      }
+    },
+    {
+      "type": "items",
+      "value": "@data.scroll_number",
+      "rows": [
+        {
+          "type": "text",
+          "value": "Nav stack line @item.id",
+          "_translations": {
+            "value": {}
+          },
+          "name": "text_1_@item.id",
+          "_nested_name": "items_4.text_1_@item.id",
+          "_dynamicFields": {
+            "value": [
+              {
+                "fullExpression": "Nav stack line @item.id",
+                "matchedExpression": "@item.id",
+                "type": "item",
+                "fieldName": "id"
+              }
+            ],
+            "name": [
+              {
+                "fullExpression": "text_1_@item.id",
+                "matchedExpression": "@item.id",
+                "type": "item",
+                "fieldName": "id"
+              }
+            ],
+            "_nested_name": [
+              {
+                "fullExpression": "items_4.text_1_@item.id",
+                "matchedExpression": "@item.id",
+                "type": "item",
+                "fieldName": "id"
+              }
+            ]
+          },
+          "_dynamicDependencies": {
+            "@item.id": [
+              "value",
+              "name",
+              "_nested_name"
+            ]
+          }
+        }
+      ],
+      "name": "items_4",
+      "_nested_name": "items_4",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "@data.scroll_number",
+            "matchedExpression": "@data.scroll_number",
+            "type": "data",
+            "fieldName": "scroll_number"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@data.scroll_number": [
+          "value"
+        ]
+      }
+    },
+    {
+      "type": "button",
+      "value": "Scroll top",
+      "_translations": {
+        "value": {}
+      },
+      "action_list": [
+        {
+          "trigger": "click",
+          "action_id": "scroll",
+          "args": [
+            "top"
+          ],
+          "_raw": "click | scroll: top"
+        }
+      ],
+      "name": "button_6",
+      "_nested_name": "button_6"
+    },
+    {
+      "type": "button",
+      "name": "button_next",
+      "value": "Next page and scroll top",
+      "_translations": {
+        "value": {}
+      },
+      "action_list": [
+        {
+          "trigger": "click",
+          "action_id": "set_local",
+          "args": [
+            "page",
+            "@calc(Number(@local.page) + 1)"
+          ],
+          "_raw": "click | set_local: page: @calc(Number(@local.page) + 1)"
+        },
+        {
+          "trigger": "click",
+          "action_id": "scroll",
+          "args": [
+            "top"
+          ],
+          "_raw": "click | scroll: top"
+        }
+      ],
+      "_nested_name": "button_next",
+      "_dynamicFields": {
+        "action_list": {
+          "0": {
+            "args": {
+              "1": [
+                {
+                  "fullExpression": "@calc(Number(@local.page) + 1)",
+                  "matchedExpression": "@local.page",
+                  "type": "local",
+                  "fieldName": "page"
+                },
+                {
+                  "fullExpression": "@calc(Number(@local.page) + 1)",
+                  "matchedExpression": "@calc(Number(@local.page) + 1)",
+                  "type": "calc",
+                  "fieldName": "Number(@local.page) + 1"
+                }
+              ]
+            },
+            "_raw": [
+              {
+                "fullExpression": "click | set_local: page: @calc(Number(@local.page) + 1)",
+                "matchedExpression": "@local.page",
+                "type": "local",
+                "fieldName": "page"
+              },
+              {
+                "fullExpression": "click | set_local: page: @calc(Number(@local.page) + 1)",
+                "matchedExpression": "@calc(Number(@local.page) + 1)",
+                "type": "calc",
+                "fieldName": "Number(@local.page) + 1"
+              }
+            ]
+          }
+        }
+      },
+      "_dynamicDependencies": {
+        "@local.page": [
+          "action_list.0.args.1",
+          "action_list.0._raw"
+        ],
+        "@calc(Number(@local.page) + 1)": [
+          "action_list.0.args.1",
+          "action_list.0._raw"
+        ]
+      }
+    },
+    {
+      "type": "button",
+      "value": "Close",
+      "_translations": {
+        "value": {}
+      },
+      "action_list": [
+        {
+          "trigger": "click",
+          "action_id": "nav_stack",
+          "args": [
+            "close_top"
+          ],
+          "_raw": "click | nav_stack: close_top"
+        }
+      ],
+      "name": "button_8",
+      "_nested_name": "button_8"
+    }
+  ],
+  "_source": {
+    "name": "Debug Sheets",
+    "path": "feature_sheets/feature_action_scroll_top.xlsx",
+    "url": "https://docs.google.com/spreadsheets/d/1S1393vHfnQzjq3S6EmCCaojXzAHFZpWf__L-QHYKnBs"
+  }
+}

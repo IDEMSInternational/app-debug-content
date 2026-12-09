@@ -1000,6 +1000,7 @@
   },
   {
     "flow_type": "data_list",
+    "flow_subtype": "debug",
     "flow_name": "scroll_number",
     "_source": {
       "name": "Debug Sheets",
@@ -1144,6 +1145,24 @@
       "name": "Debug Sheets",
       "path": "debug_sheets/to_be_sorted/debug_full_stop_after_var.xlsx",
       "url": "https://docs.google.com/spreadsheets/d/1cw-HAvE-MP-EeUJMsl2VWMj3VZzq0aW-95cgV-wfKaA"
+    }
+  },
+  {
+    "flow_type": "global",
+    "flow_name": "debug_remote_content_added",
+    "_source": {
+      "name": "Debug Sheets",
+      "path": "debug_sheets/debug_remote_content_pack/debug_remote_content_globals.xlsx",
+      "url": "https://docs.google.com/spreadsheets/d/17l7qIb-nQcLywrvDbTYdM-Ui4x-00HSujrqB2b1gTJ4"
+    }
+  },
+  {
+    "flow_type": "global",
+    "flow_name": "debug_remote_content_globals",
+    "_source": {
+      "name": "Debug Sheets",
+      "path": "debug_sheets/debug_remote_content_pack/debug_remote_content_globals.xlsx",
+      "url": "https://docs.google.com/spreadsheets/d/17l7qIb-nQcLywrvDbTYdM-Ui4x-00HSujrqB2b1gTJ4"
     }
   },
   {
@@ -3980,6 +3999,16 @@
   {
     "flow_type": "template",
     "flow_subtype": "debug",
+    "flow_name": "debug_remote_content",
+    "_source": {
+      "name": "Debug Sheets",
+      "path": "debug_sheets/debug_remote_content.xlsx",
+      "url": "https://docs.google.com/spreadsheets/d/1jZ9IkJ9Hbj0Ekv22vWCAyiJbb23LNX99OEEgkS0xsT0"
+    }
+  },
+  {
+    "flow_type": "template",
+    "flow_subtype": "debug",
     "flow_name": "debug_render_child",
     "_source": {
       "name": "Debug Sheets",
@@ -4064,6 +4093,26 @@
       "name": "Debug Sheets",
       "path": "debug_sheets/debug_translation_rtl.xlsx",
       "url": "https://docs.google.com/spreadsheets/d/1QrnN_TIijfpSBRDcf0Fz0mDmHeTLdz_FUR52Q7ur02U"
+    }
+  },
+  {
+    "flow_type": "template",
+    "flow_subtype": "debug",
+    "flow_name": "debug_scroll_nav_stack",
+    "_source": {
+      "name": "Debug Sheets",
+      "path": "feature_sheets/feature_action_scroll_top.xlsx",
+      "url": "https://docs.google.com/spreadsheets/d/1S1393vHfnQzjq3S6EmCCaojXzAHFZpWf__L-QHYKnBs"
+    }
+  },
+  {
+    "flow_type": "template",
+    "flow_subtype": "debug",
+    "flow_name": "debug_scroll_nav_stack_child",
+    "_source": {
+      "name": "Debug Sheets",
+      "path": "feature_sheets/feature_action_scroll_top.xlsx",
+      "url": "https://docs.google.com/spreadsheets/d/1S1393vHfnQzjq3S6EmCCaojXzAHFZpWf__L-QHYKnBs"
     }
   },
   {
