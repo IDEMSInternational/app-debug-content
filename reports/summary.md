@@ -13,7 +13,7 @@
 | apple_sign_in_button | 12 |
 | asset_pack_download_button | 1 |
 | audio | 14 |
-| button | 601 |
+| button | 610 |
 | calendar | 1 |
 | carousel | 9 |
 | colour_palette | 1 |
@@ -31,7 +31,7 @@
 | google_sign_in_button | 14 |
 | html | 6 |
 | image | 89 |
-| items | 50 |
+| items | 52 |
 | latex | 1 |
 | lottie_animation | 6 |
 | map | 5 |
@@ -68,7 +68,7 @@
 | set_field | 32 |
 | set_local | 8 |
 | set_parameter | 1 |
-| set_variable | 967 |
+| set_variable | 968 |
 | simple_checkbox | 42 |
 | slider | 32 |
 | square_button | 8 |
@@ -79,13 +79,13 @@
 | task_card | 32 |
 | task_progress_bar | 11 |
 | template | 171 |
-| text | 1685 |
+| text | 1695 |
 | text_area | 16 |
 | text_box | 89 |
 | text_bubble | 15 |
 | tile_component | 57 |
 | timer | 21 |
-| title | 740 |
+| title | 745 |
 | toggle_bar | 84 |
 | update_action_list | 12 |
 | video | 4 |
@@ -105,13 +105,14 @@
 | auth_failure | 1 |
 | auth_success | 1 |
 | campaign | 1 |
+| content_pack | 2 |
 | copy | 5 |
 | download_assets | 1 |
 | emit: @local.child_local_variable | 1 |
 | emit: completed | 36 |
 | emit: force_reload | 36 |
-| emit: force_reprocess | 69 |
-| emit: force_restart | 4 |
+| emit: force_reprocess | 71 |
+| emit: force_restart | 6 |
 | emit: server_sync | 9 |
 | emit: set_language | 6 |
 | emit: set_skin | 1 |
@@ -123,25 +124,24 @@
 | go_to_url | 8 |
 | invalid_action | 1 |
 | nav | 7 |
-| nav_enter | 10 |
-| nav_stack | 33 |
+| nav_stack | 35 |
 | notification | 8 |
 | open_external | 3 |
 | plh_certificate | 1 |
 | plh_parent_group | 10 |
-| pop_up | 83 |
+| pop_up | 85 |
 | process_template | 2 |
 | remove_item | 1 |
 | reset_app | 2 |
 | reset_data | 9 |
 | save_to_device | 5 |
 | screen_orientation | 5 |
-| scroll | 2 |
+| scroll | 5 |
 | set_data | 23 |
-| set_field | 138 |
+| set_field | 146 |
 | set_item | 35 |
 | set_items | 2 |
-| set_local | 95 |
+| set_local | 96 |
 | share | 15 |
 | start_tour | 2 |
 | task | 2 |
@@ -151,6 +151,26 @@
 | trigger_actions | 1 |
 | undefined | 64 |
 | user | 2 |
+</details>
+
+<details open>
+<summary><h2>Estimated App Size on Device</h2></summary>
+
+Estimated space the app takes up on an Android or iOS device. Asset packs are unzipped once downloaded and the zip is not kept, so each pack takes up its unzipped size. Users only have the packs the app has downloaded for them, so the actual size on a device falls between the two totals.
+
+| item | download | on_device |
+| --- | --- | --- |
+| App code (estimate) | - | 16.2 MB |
+| App content (sheets and translations) | - | 4.6 MB |
+| Bundled assets | - | 3.8 MB |
+| Bundled assets: base | - | 3.7 MB |
+| Bundled assets: theme_default / es_sp | - | 0.1 MB |
+| Bundled assets: theme_default / tz_sw | - | 0 MB |
+| Total without asset packs | - | 24.5 MB |
+| Asset pack: debug_asset_pack_1 | 0.1 MB | 0.1 MB |
+| Total with all asset packs | 0.1 MB | 24.6 MB |
+
+App code is a fixed estimate and excludes native Android and iOS code. Files that appear in more than one asset pack are stored once and counted once.
 </details>
 
 <details open>
@@ -299,11 +319,11 @@ Assets that are used within sheets and also can be found in the synced asset dat
 
 | type | subtype | total |
 | --- | --- | --- |
-| data_list |  | 51 |
+| data_list |  | 50 |
 | data_list | campaign_rows_debug | 6 |
 | data_list | campaign_schedule | 1 |
 | data_list | component_demo | 16 |
-| data_list | debug | 28 |
+| data_list | debug | 29 |
 | data_list | example_generator | 3 |
 | data_list | example_list_override | 2 |
 | data_list | example_pipe | 5 |
@@ -318,11 +338,11 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | generator |  | 1 |
 | generator | debug | 1 |
 | generator | example_generator | 2 |
-| global |  | 2 |
+| global |  | 4 |
 | global | debug | 10 |
 | template |  | 134 |
 | template | component_demo | 78 |
-| template | debug | 335 |
+| template | debug | 338 |
 | template | example | 1 |
 | template | example_generator | 2 |
 | template | example_hardcoded | 1 |

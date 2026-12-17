@@ -1000,6 +1000,7 @@
   },
   {
     "flow_type": "data_list",
+    "flow_subtype": "debug",
     "flow_name": "scroll_number",
     "_source": {
       "name": "Debug Sheets",
@@ -4092,6 +4093,26 @@
       "name": "Debug Sheets",
       "path": "debug_sheets/debug_translation_rtl.xlsx",
       "url": "https://docs.google.com/spreadsheets/d/1QrnN_TIijfpSBRDcf0Fz0mDmHeTLdz_FUR52Q7ur02U"
+    }
+  },
+  {
+    "flow_type": "template",
+    "flow_subtype": "debug",
+    "flow_name": "debug_scroll_nav_stack",
+    "_source": {
+      "name": "Debug Sheets",
+      "path": "feature_sheets/feature_action_scroll_top.xlsx",
+      "url": "https://docs.google.com/spreadsheets/d/1S1393vHfnQzjq3S6EmCCaojXzAHFZpWf__L-QHYKnBs"
+    }
+  },
+  {
+    "flow_type": "template",
+    "flow_subtype": "debug",
+    "flow_name": "debug_scroll_nav_stack_child",
+    "_source": {
+      "name": "Debug Sheets",
+      "path": "feature_sheets/feature_action_scroll_top.xlsx",
+      "url": "https://docs.google.com/spreadsheets/d/1S1393vHfnQzjq3S6EmCCaojXzAHFZpWf__L-QHYKnBs"
     }
   },
   {
