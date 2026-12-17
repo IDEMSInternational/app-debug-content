@@ -7,15 +7,15 @@
     {
       "type": "declare_global_constant",
       "name": "debug_remote_greeting",
-      "value": "Hello from version 2",
+      "value": "Hello from version 1",
       "_translations": {
         "value": {}
       }
     }
   ],
   "_source": {
-    "name": "Debug Sheets",
-    "path": "debug_sheets/debug_remote_content_pack/debug_remote_content_globals.xlsx",
+    "name": "debug_remote_content_pack",
+    "path": "debug_remote_content_globals.xlsx",
     "url": "https://docs.google.com/spreadsheets/d/17l7qIb-nQcLywrvDbTYdM-Ui4x-00HSujrqB2b1gTJ4"
   }
 }

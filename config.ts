@@ -63,6 +63,12 @@ config.remote_assets = {
   folderName: "remote_assets",
 };
 
+// Content packs from the remote sheets_folders entries, see the debug_remote_content page
+config.remote_content = {
+  provider: "firebase",
+  folderName: "remote_content",
+};
+
 config.error_logging = {
   dsn: "https://69ccfba168f04b848cdd96ac066d01b5@app.glitchtip.com/2438",
 };

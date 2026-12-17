@@ -1,11 +1,18 @@
 # Remote content packs (open-app-builder #3692) on the debug_remote_content page.
 # Checks that version 2 of the debug_remote_content_pack globals is downloaded, used after a restart, kept after a
 # relaunch, and that deleting downloaded packs goes back to the bundled content.
-# Setup:
-#   1. Set debug_remote_greeting to "Hello from version 1" in the debug_remote_content_globals sheet, delete the
-#      debug_remote_content_added row from its ==content_list==, sync, then build and install the app.
-#   2. Undo both sheet edits and sync again: this writes version 2 to app_data/remote_content/debug_remote_content_pack/.
-#      Upload that folder to the storage set in config.remote_content. Don't commit the version 1 sync.
+# Setup: build and install the app from this repo. The debug_remote_content_globals sheet is kept at version 1, so
+# version 1 is built in, and the debug Firebase storage holds version 2 (remote_content/debug_remote_content_pack/).
+# The pack files in remote_content_pack/ are tagged content version 99.0.0, so apps with newer built-in content
+# still use them. To restore the storage: upload both bundles (.sheets.*.json), then version_2's .content.json.
+# Uploading version_1's .content.json instead tests a rollback.
+# To make new pack files (e.g. after a change to the pack format):
+#   1. Version 1: sync, then from this repo's root run
+#      node .maestro/scripts/tag_remote_content_pack.js app_data/remote_content/debug_remote_content_pack 99.0.0 .maestro/remote_content_pack/version_1
+#   2. Version 2: in the sheet set debug_remote_greeting to "Hello from version 2" and the debug_remote_content_added
+#      tab to released in its ==content_list==, sync, and run the same command with version_2. Then undo both sheet
+#      edits and sync again. Don't commit the version 2 sync.
+#   Delete the old bundle files from remote_content_pack/ and the storage.
 # From the open-app-builder root:
 #   Android: maestro test --test-output-dir <dir> .idems_app/deployments/debug/.maestro/remote_content.yaml
 #   iOS:     maestro test -e APP_ID=international.idems.debug-app --test-output-dir <dir> .idems_app/deployments/debug/.maestro/remote_content.yaml
