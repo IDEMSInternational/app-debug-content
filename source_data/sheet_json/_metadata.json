@@ -1149,7 +1149,7 @@
   },
   {
     "flow_type": "global",
-    "flow_name": "debug_remote_content_added",
+    "flow_name": "debug_remote_content_globals",
     "_source": {
       "name": "Debug Sheets",
       "path": "debug_sheets/debug_remote_content_pack/debug_remote_content_globals.xlsx",
@@ -1160,8 +1160,8 @@
     "flow_type": "global",
     "flow_name": "debug_remote_content_globals",
     "_source": {
-      "name": "Debug Sheets",
-      "path": "debug_sheets/debug_remote_content_pack/debug_remote_content_globals.xlsx",
+      "name": "debug_remote_content_pack",
+      "path": "debug_remote_content_globals.xlsx",
       "url": "https://docs.google.com/spreadsheets/d/17l7qIb-nQcLywrvDbTYdM-Ui4x-00HSujrqB2b1gTJ4"
     }
   },

@@ -11,7 +11,11 @@ config.git = {
 config.api.db_name = "debug"
 
 config.google_drive = {
-  sheets_folders: [{ id: "1YcG0GDJME1Ds1UzwXcEmo97Ckb5tnUWc", name: "Debug Sheets" }],
+  sheets_folders: [
+    { id: "1YcG0GDJME1Ds1UzwXcEmo97Ckb5tnUWc", name: "Debug Sheets" },
+    // Published as a remote content pack, see the debug_remote_content page
+    { id: "1f3cRJF452MEjhoa-XrU0FCihRlaczz9K", name: "debug_remote_content_pack", remote: true },
+  ],
   assets_folders: [{ id: "1bnGPB70wPp9hzVOpT4LkPX9h3FwIrqfs", name: "Debug Assets" },
   { id: "19Kbwidpb_nOKpJAuRCkVLpAzWbKPzNm1", name: "debug_asset_pack_1", remote: true },
   // Asset pack 2 intentionally contains very large assets, exclude by default
@@ -57,6 +61,12 @@ config.remote_assets = {
   provider: "firebase",
   bucketName: "debug",
   folderName: "remote_assets",
+};
+
+// Content packs from the remote sheets_folders entries, see the debug_remote_content page
+config.remote_content = {
+  provider: "firebase",
+  folderName: "remote_content",
 };
 
 config.error_logging = {

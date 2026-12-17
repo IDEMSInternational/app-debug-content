@@ -1,0 +1,25 @@
+# Opens the debug_remote_content page through the template list, after a (re)start that is not a first launch.
+appId: ${APP_ID || "international.idems.debug_app"}
+---
+- extendedWaitUntil:
+    notVisible:
+      id: "Splash"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "Welcome to Debug"
+    timeout: 60000
+- waitForAnimationToEnd
+- tapOn: "Templates"
+- extendedWaitUntil:
+    visible: "Select a Template"
+    timeout: 10000
+- tapOn:
+    below: "Select a Template"
+- inputText: "debug_remote_content"
+# The search box holds the same text, so take the second match (the list item)
+- tapOn:
+    text: "debug_remote_content"
+    index: 1
+- extendedWaitUntil:
+    visible: "Greeting: .*"
+    timeout: 10000

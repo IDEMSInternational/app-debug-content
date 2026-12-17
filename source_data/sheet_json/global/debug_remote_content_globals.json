@@ -7,7 +7,7 @@
     {
       "type": "declare_global_constant",
       "name": "debug_remote_greeting",
-      "value": "Hello from version 2",
+      "value": "Hello from version 1",
       "comments": "Change this and sync to publish a new version of the pack"
     }
   ]
